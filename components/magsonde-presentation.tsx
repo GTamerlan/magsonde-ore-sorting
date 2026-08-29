@@ -396,15 +396,18 @@ export function MagsondePresentation() {
         title={<>THE ANSWER MAY<br /><em>BE INSIDE.</em></>}
         intro={<>Two rocks can look alike at the surface. One may contain conductive sulfide aggregates. The other may not.</>}
       >
-        <div className={`mp-challenge ${internalsVisible ? 'is-revealed' : ''}`}>
-          <div className="mp-challenge-prompt"><strong>WHICH WOULD YOU KEEP?</strong><span>No score. Reveal the measurement problem.</span></div>
-          <button type="button" className={guess === 'A' ? 'selected' : ''} aria-pressed={guess === 'A'} onClick={() => setGuess('A')}>
-            <span>PARTICLE A</span><ParticleGraphic variant={internalsVisible ? 'revealed' : 'plain'} /><strong>{internalsVisible ? 'CONDUCTIVE TEXTURE' : 'GRAY SURFACE'}</strong>
+        <div id="mp-rock-comparison" className={`mp-challenge ${internalsVisible ? 'is-revealed' : ''}`}>
+          <div className="mp-challenge-prompt">
+            <strong>{internalsVisible ? 'INTERNAL VIEW — PARTICLE A IS MINERALIZED' : 'WHICH WOULD YOU KEEP?'}</strong>
+            <span aria-live="polite">{internalsVisible ? 'Gold color represents illustrative conductive, gold-bearing sulfide—not an elemental-gold assay.' : 'No score. Reveal the measurement problem.'}</span>
+          </div>
+          <button type="button" className={`${guess === 'A' ? 'selected ' : ''}${internalsVisible ? 'mineralized' : ''}`} aria-pressed={guess === 'A'} onClick={() => setGuess('A')}>
+            <span>PARTICLE A</span><ParticleGraphic variant={internalsVisible ? 'revealed' : 'plain'} /><strong>{internalsVisible ? '◆ GOLD-BEARING SULFIDE' : 'GRAY SURFACE'}</strong>
           </button>
-          <button type="button" className={guess === 'B' ? 'selected' : ''} aria-pressed={guess === 'B'} onClick={() => setGuess('B')}>
-            <span>PARTICLE B</span><ParticleGraphic variant="plain" /><strong>{internalsVisible ? 'NO MODELED INCLUSIONS' : 'GRAY SURFACE'}</strong>
+          <button type="button" className={`${guess === 'B' ? 'selected ' : ''}${internalsVisible ? 'clear' : ''}`} aria-pressed={guess === 'B'} onClick={() => setGuess('B')}>
+            <span>PARTICLE B</span><ParticleGraphic variant="plain" /><strong>{internalsVisible ? '○ NO MODELED INCLUSIONS' : 'GRAY SURFACE'}</strong>
           </button>
-          <button type="button" className="mp-reveal-button" onClick={() => setInternalsVisible((value) => !value)}>
+          <button type="button" className="mp-reveal-button" aria-pressed={internalsVisible} aria-controls="mp-rock-comparison" onClick={() => setInternalsVisible((value) => !value)}>
             {internalsVisible ? <RotateCcw size={14} /> : <Eye size={14} />}
             {internalsVisible ? 'HIDE INTERNALS' : 'REVEAL INTERNALS'}
           </button>
