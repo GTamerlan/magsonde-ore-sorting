@@ -13,12 +13,17 @@ const processRocks = Array.from({ length: 25 }, (_, index) => ({
 
 export function ProblemFlow() {
   const [rejected, setRejected] = useState(25);
+  const [metalRecovery, setMetalRecovery] = useState(97);
   const rejectedCount = Math.round((rejected / 100) * processRocks.length);
   const energyIndex = Math.round(100 - rejected * 0.8);
   const waterIndex = Math.round(100 - rejected * 0.72);
   const reagentIndex = Math.round(100 - rejected * 0.65);
   const tailingsIndex = 100 - rejected;
-  const rejectedRocks = processRocks.filter((rock) => !rock.ore).slice(0, rejectedCount);
+  const oreRocks = processRocks.filter((rock) => rock.ore);
+  const barrenRocks = processRocks.filter((rock) => !rock.ore);
+  const oreLossCount = Math.min(rejectedCount, Math.round(oreRocks.length * (1 - metalRecovery / 100)));
+  const oreLossRocks = oreLossCount > 0 ? oreRocks.slice(0, oreLossCount) : [];
+  const rejectedRocks = [...oreLossRocks, ...barrenRocks.slice(0, Math.max(0, rejectedCount - oreLossCount))];
   const rejectedIds = new Set(rejectedRocks.map((rock) => rock.id));
   const acceptedRocks = processRocks.filter((rock) => !rejectedIds.has(rock.id));
 
@@ -77,30 +82,51 @@ export function ProblemFlow() {
       </div>
 
       <div className="scenario-control">
-        <div className="range-heading">
-          <label htmlFor="mass-rejected">MASS REJECTED</label>
-          <output htmlFor="mass-rejected">{rejected}%</output>
+        <div className="scenario-sliders">
+          <div>
+            <div className="range-heading">
+              <label htmlFor="mass-rejected">MASS REJECTED</label>
+              <output htmlFor="mass-rejected">{rejected}%</output>
+            </div>
+            <input
+              id="mass-rejected"
+              type="range"
+              min="0"
+              max="30"
+              step="1"
+              value={rejected}
+              onChange={(event) => setRejected(Number(event.target.value))}
+              aria-valuetext={`${rejected} percent illustrative mass rejection`}
+            />
+          </div>
+          <div>
+            <div className="range-heading">
+              <label htmlFor="metal-recovery">METAL RECOVERY ASSUMPTION</label>
+              <output htmlFor="metal-recovery">{metalRecovery}%</output>
+            </div>
+            <input
+              id="metal-recovery"
+              type="range"
+              min="85"
+              max="100"
+              step="1"
+              value={metalRecovery}
+              onChange={(event) => setMetalRecovery(Number(event.target.value))}
+              aria-valuetext={`${metalRecovery} percent illustrative metal recovery assumption`}
+            />
+          </div>
         </div>
-        <input
-          id="mass-rejected"
-          type="range"
-          min="0"
-          max="30"
-          step="1"
-          value={rejected}
-          onChange={(event) => setRejected(Number(event.target.value))}
-          aria-valuetext={`${rejected} percent illustrative mass rejection`}
-        />
         <div className="scenario-readouts">
           <div><span>MILL ENERGY INDEX</span><strong>{energyIndex}</strong><i style={{ width: `${energyIndex}%` }} /></div>
           <div><span>WATER DEMAND INDEX</span><strong>{waterIndex}</strong><i style={{ width: `${waterIndex}%` }} /></div>
           <div><span>REAGENT CONTACT INDEX</span><strong>{reagentIndex}</strong><i style={{ width: `${reagentIndex}%` }} /></div>
           <div><span>TAILINGS MASS INDEX</span><strong>{tailingsIndex}</strong><i style={{ width: `${tailingsIndex}%` }} /></div>
           <div><span>EARLY REJECT</span><strong>{rejectedCount}</strong><i style={{ width: `${Math.max(3, rejected * 3.3)}%` }} /></div>
+          <div><span>VALUABLE ROCKS MISROUTED</span><strong>{oreLossCount}</strong><i className="loss-bar" style={{ width: `${Math.max(3, oreLossCount * 28)}%` }} /></div>
         </div>
         <div className="scenario-note">
           <ScientificBadge kind="ILLUSTRATIVE">RELATIVE SCENARIO</ScientificBadge>
-          <p>Indices show direction, not a universal savings claim. Real value depends on recovery, geology, cost, and plant constraints.</p>
+          <p>Indices show direction, not a universal savings claim. The 25-rock routing sketch is discrete and now allows valuable material to be lost; real value depends on recovery, geology, cost, and plant constraints.</p>
         </div>
       </div>
     </div>

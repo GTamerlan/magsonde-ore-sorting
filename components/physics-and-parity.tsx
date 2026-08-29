@@ -123,12 +123,12 @@ export function PhysicsLab({ physicsMode }: { physicsMode: boolean }) {
             {step >= 1 ? (
               <div className="lab-control compact">
                 <div className="range-heading">
-                  <label htmlFor="conductivity">RELATIVE CONDUCTIVITY</label>
+                  <label htmlFor="conductivity">ILLUSTRATIVE CURRENT RESPONSE</label>
                   <output htmlFor="conductivity">{conductivity}</output>
                 </div>
                 <input id="conductivity" type="range" min="10" max="100" value={conductivity} onChange={(event) => setConductivity(Number(event.target.value))} />
                 <div className="conductivity-meter"><i style={{ width: `${conductivity}%` }} /></div>
-                <small>Controlled simplification: real current paths also depend on geometry, permeability, and skin depth.</small>
+                <small>This visual scale is not a conductivity-only prediction. Real current paths also depend on geometry, permeability, connectivity, and skin depth.</small>
               </div>
             ) : null}
             {step >= 2 ? (
@@ -300,8 +300,8 @@ export function ParityLab({ physicsMode }: { physicsMode: boolean }) {
           </div>
           <div className="artifact-meter">
             <span>EVEN MECHANICAL RING</span>
-            <i style={{ width: decoded ? '12%' : '82%' }} />
-            <em>{decoded ? 'SUPPRESSED / LEAKAGE REMAINS' : 'DOMINANT'}</em>
+            <i aria-hidden="true" />
+            <em>{decoded ? 'IDEAL CANCELLATION / REAL LEAKAGE UNMEASURED' : 'PRESENT IN EACH RAW STATE'}</em>
           </div>
         </div>
       </div>

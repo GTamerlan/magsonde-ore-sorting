@@ -61,6 +61,10 @@ export function ConveyorSimulation() {
         </button>
       </div>
 
+      <output className="machine-live-status" aria-live="polite" aria-atomic="true">
+        Particle 07A-1842: stage {stage + 1} of {machineStages.length}, {machineStages[stage].label}.
+      </output>
+
       <div className="machine-window">
         <div className="machine-scene">
         <div className="machine-grid" aria-hidden="true" />
@@ -83,7 +87,7 @@ export function ConveyorSimulation() {
         <div className="bias-station zone-b station" style={{ left: '53%' }}><span>−B₀</span><i /><i /><small>RX + PICKUP</small></div>
         <div className="compute-station station" style={{ left: '69%' }}><Cpu size={18} /><span>ADC / FPGA</span></div>
         <div className="decision-station station" style={{ left: '82%' }}><Gauge size={18} /><span>DECIDE</span></div>
-        <div className={`ejector-station station outcome-${outcome}`} style={{ left: '94%' }}><i /><span>AIR / GATE</span></div>
+        <div className={`ejector-station station ${stage === 6 ? `outcome-${outcome}` : 'outcome-pending'}`} style={{ left: '94%' }}><i /><span>AIR / GATE</span></div>
 
         <div className="machine-safety">
           <span>REFERENCE CURRENT + PICKUP CHANNEL</span>
@@ -125,9 +129,9 @@ export function ConveyorSimulation() {
             ))}
           </div>
           <div className="decision-gates">
-            <span className={outcome === 'process' ? 'active' : ''}>PROCESS</span>
-            <span className={outcome === 'uncertain' ? 'active' : ''}>UNCERTAIN / RECIRCULATE</span>
-            <span className={outcome === 'waste' ? 'active' : ''}>WASTE</span>
+            <span className={stage >= 5 && outcome === 'process' ? 'active' : ''}>PROCESS</span>
+            <span className={stage >= 5 && outcome === 'uncertain' ? 'active' : ''}>UNCERTAIN / RECIRCULATE</span>
+            <span className={stage >= 5 && outcome === 'waste' ? 'active' : ''}>WASTE</span>
           </div>
           <p>Ambiguous tracking or out-of-domain rocks default to process / recirculate—not reject.</p>
         </div>
@@ -148,16 +152,24 @@ const signalModes: { key: SignalMode; label: string }[] = [
 ];
 
 const sourcePoints = [
-  { id: 1, x: 38, y: 42, path: 0.83, label: 'SOURCE A' },
-  { id: 2, x: 61, y: 63, path: 0.50, label: 'SOURCE B' },
-  { id: 3, x: 56, y: 33, path: 0.60, label: 'SOURCE C' },
+  { id: 1, x: 38, y: 42, pathMm: 72, label: 'SOURCE A' },
+  { id: 2, x: 61, y: 63, pathMm: 46, label: 'SOURCE B' },
+  { id: 3, x: 56, y: 33, pathMm: 55, label: 'SOURCE C' },
 ];
 
 export function SignalLab() {
   const [mode, setMode] = useState<SignalMode>('raw');
   const [source, setSource] = useState(sourcePoints[1]);
-  const arrival = 0.28 + source.path * 0.42;
+  const soundSpeedMmPerMicrosecond = 5;
+  const modeledTof = source.pathMm / soundSpeedMmPerMicrosecond;
+  const arrival = modeledTof / 24;
   const waveformVariant = mode === 'parity' || mode === 'tof' ? 'parity' : mode === 'induction' ? 'induction' : mode === 'coherence' ? 'coherence' : 'raw';
+  const showAcousticPath = mode !== 'induction';
+  const explanation = mode === 'induction'
+    ? 'The pickup-coil channel is an integrated electromagnetic baseline. Acoustic path length and time of flight do not apply to this view.'
+    : mode === 'frequency'
+      ? 'Illustrative spectral structure only. Real bands would depend on the pulse, coupling, rock transfer function, receivers, and processing window.'
+      : 'Modeled path length is converted with an illustrative 5,000 m/s rock sound speed. Real cracks, scattering, geometry, and velocity broaden the arrival.';
 
   return (
     <div className="signal-lab">
@@ -174,7 +186,7 @@ export function SignalLab() {
             <span>CONTROLLED QUALITATIVE GEOMETRY</span>
           </div>
           <RockDiagram effect={mode === 'induction' ? 'current' : 'acoustic'} mineralization={72} grainSize={58} receiverSide="right" activeAcousticSource={source.id - 1} />
-          {sourcePoints.map((point) => (
+          {showAcousticPath ? sourcePoints.map((point) => (
             <button
               key={point.id}
               type="button"
@@ -182,23 +194,25 @@ export function SignalLab() {
               style={{ left: `${point.x}%`, top: `${point.y}%` }}
               onClick={() => setSource(point)}
               aria-pressed={source.id === point.id}
-              aria-label={`Select ${point.label}, relative path ${Math.round(point.path * 100)} percent`}
+              aria-label={`Select ${point.label}, modeled acoustic path ${point.pathMm} millimeters`}
             >
               <i /><span>{point.id}</span>
             </button>
-          ))}
-          <svg className="path-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            <line x1={source.x} y1={source.y} x2="91" y2="50" />
-            <circle cx="91" cy="50" r="0.7" />
-          </svg>
+          )) : <div className="integrated-response-label">INTEGRATED PICKUP RESPONSE</div>}
+          {showAcousticPath ? (
+            <svg className="path-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <line x1={source.x} y1={source.y} x2="91" y2="50" />
+              <circle cx="91" cy="50" r="0.7" />
+            </svg>
+          ) : null}
           <div className="receiver-stack"><span>RX 04</span><i /><i /><i /></div>
         </div>
 
         <div className="oscilloscope-panel">
           <div className="scope-header">
             <div><span>PARTICLE</span><strong>07A-1842</strong></div>
-            <div><span>SELECTED</span><strong>{source.label}</strong></div>
-            <div><span>RELATIVE PATH</span><strong>{Math.round(source.path * 100)}%</strong></div>
+            <div><span>SELECTED</span><strong>{showAcousticPath ? source.label : 'BULK RESPONSE'}</strong></div>
+            <div><span>MODELED PATH / TOF</span><strong>{showAcousticPath ? `${source.pathMm} mm / ${modeledTof.toFixed(1)} μs` : 'NOT APPLICABLE'}</strong></div>
             <div><span>MODE</span><strong>{mode.toUpperCase()}</strong></div>
           </div>
           {mode === 'frequency' ? (
@@ -208,20 +222,22 @@ export function SignalLab() {
               {[0, 1, 2].map((channel) => (
                 <div key={channel}>
                   <span>RX {String(channel + 4).padStart(2, '0')}</span>
-                  <i className="arrival-window" style={{ left: `${Math.min(0.83, arrival + channel * 0.035) * 100}%` }} />
+                  {showAcousticPath ? <i className="arrival-window" style={{ left: `${Math.min(0.83, arrival + channel * 0.035) * 100}%` }} /> : null}
                   <Waveform variant={waveformVariant} arrival={Math.min(0.83, arrival + channel * 0.035)} className={mode === 'coherence' ? 'coherent' : ''} />
                 </div>
               ))}
             </div>
           )}
-          <div className="scope-legend">
-            <span><i className="cyan" /> CANDIDATE RESPONSE</span>
-            <span><i className="gray" /> RING / NOISE</span>
-            <span><i className="gold" /> SELECTED ARRIVAL WINDOW</span>
+          <div className={`scope-legend legend-${mode}`}>
+            {mode === 'induction' ? (
+              <><span><i className="cyan" /> SECONDARY-FIELD TRANSIENT</span><span><i className="gray" /> EMI / RING</span></>
+            ) : mode === 'frequency' ? (
+              <><span><i className="cyan" /> RELATIVE AMPLITUDE</span><span><i className="gray" /> ILLUSTRATIVE BANDS</span></>
+            ) : (
+              <><span><i className="cyan" /> CANDIDATE RESPONSE</span><span><i className="gray" /> RING / NOISE</span><span><i className="gold" /> SELECTED ARRIVAL WINDOW</span></>
+            )}
           </div>
-          <p>
-            In this controlled illustration, a longer modeled path to one receiver shifts the arrival later. Real rock sound speed, cracks, scattering, and geometry broaden that relation.
-          </p>
+          <p>{explanation}</p>
         </div>
       </div>
     </div>

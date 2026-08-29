@@ -86,7 +86,7 @@ function Rock({ scan, revealing }: RockStageProps) {
   return (
     <Float speed={reduceMotion ? 0 : 0.55} rotationIntensity={reduceMotion ? 0 : 0.08} floatIntensity={reduceMotion ? 0 : 0.16}>
       <group ref={group} rotation={[-0.08, -0.48, 0.08]}>
-        <mesh geometry={geometry} castShadow receiveShadow>
+        <mesh geometry={geometry}>
           <meshStandardMaterial
             ref={shellMaterial}
             color="#72777a"
@@ -141,10 +141,9 @@ export function RockStage(props: RockStageProps) {
         dpr={[1, 1.65]}
         frameloop={visible ? 'always' : 'never'}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
-        shadows
       >
         <ambientLight intensity={0.22} />
-        <directionalLight position={[-4, 5, 5]} intensity={2.2} color="#dae8eb" castShadow />
+        <directionalLight position={[-4, 5, 5]} intensity={2.2} color="#dae8eb" />
         <pointLight position={[3.5, 0.5, 2]} intensity={26} distance={8} color="#80e7ff" />
         <pointLight position={[-3, -2, 1]} intensity={18} distance={7} color="#b98249" />
         <Rock {...props} />

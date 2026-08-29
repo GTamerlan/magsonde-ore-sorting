@@ -4,13 +4,14 @@ import { useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
 import {
-  ArrowDown, ArrowRight, Atom, Check, CircleGauge, FlaskConical,
+  ArrowDown, ArrowRight, Atom, Check, CircleGauge,
   Gauge, LockKeyhole, Scale, ShieldQuestion, Sparkles, X,
 } from 'lucide-react';
 import { HiddenValueChallenge, ProblemFlow, SensorLens, TargetRockLab } from '@/components/problem-and-sensors';
 import { AcousticVsInduction, ParityLab, PhysicsLab } from '@/components/physics-and-parity';
 import { ConveyorSimulation, EquationDeck, SignalLab } from '@/components/machine-and-signal';
 import { ScientificBadge, SectionHeader } from '@/components/scientific-ui';
+import { ExperimentGateExplorer } from '@/components/experiment-gate';
 
 type Mode = 'simple' | 'physics';
 
@@ -195,14 +196,7 @@ export function MagsondeStory() {
         <div className="apparatus-strip">{[
           ['01', 'ASSAYED ROCKS', '60 minimum / 80 preferred'],['02', 'PULSED COIL', 'Recorded current every pulse'],['03', '0.3–0.7 T BIAS', '+B₀ / −B₀ / zero-bias controls'],['04', 'CONTACT PZT', 'Maximum-SNR causal proof first'],['05', 'PICKUP COIL', 'Mandatory induction baseline'],['06', 'BLIND SPLIT', 'One rock stays in one partition'],
         ].map(([number, title, detail]) => <div key={number}><span>{number}</span><i /><strong>{title}</strong><p>{detail}</p></div>)}</div>
-        <div className="experiment-dashboard">
-          <div className="dashboard-head"><div><FlaskConical size={20} /><span>G0 / G1 CAUSAL BENCH GATE</span></div><ScientificBadge kind="ENGINEERING ESTIMATE">TARGETS / NOT RESULTS</ScientificBadge></div>
-          <div className="gate-checklist">{[
-            ['BLIND AUC', '≥ 0.85', 'at intended process / waste cutoff'],['CONTACT SNR', '≥ 10 dB', 'median target-class parity-isolated'],['REPEATABILITY', 'CV ≤ 15%', 'after re-fixturing / day change'],['INCREMENTAL VALUE', 'ΔAUC ≥ 0.05', 'or significant decision-curve benefit vs induction'],['CAUSAL CONTROLS', 'CORRECT', 'sign reversal + substantial zero-bias suppression'],
-          ].map(([label, target, detail]) => <div key={label}><span className="empty-box" /><p><span>{label}</span><strong>{target}</strong><small>{detail}</small></p></div>)}</div>
-          <div className="binary-decision"><div className="pass"><Check size={22} /><span>PASS</span><strong>ENGINEER DYNAMIC RECEIVER</strong></div><div className="decision-line"><i /><span>DATA</span><i /></div><div className="fail"><X size={22} /><span>FAIL</span><strong>STOP MAGSONDE</strong></div></div>
-          <p className="gray-zone">AUC 0.80–0.85 is not a pass. It is an inconclusive retest / redesign zone.</p>
-        </div>
+        <ExperimentGateExplorer />
       </StorySection>
 
       <StorySection id="roadmap" className="roadmap-section section-contained">
