@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
+import Link from 'next/link';
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
 import {
   ArrowDown, ArrowRight, Atom, Check, CircleGauge,
@@ -54,6 +55,7 @@ export function MagsondeStory() {
   const heroCopyOpacity = useTransform(heroProgress, [0, 0.48, 0.82], [1, 0.7, 0]);
   const physicsMode = mode === 'physics';
   const revealing = isScanning || scrollScanning;
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
   useMotionValueEvent(heroProgress, 'change', (value) => {
     setScrollScanning(!reduceMotion && value > 0.16);
@@ -67,7 +69,7 @@ export function MagsondeStory() {
           MAGSONDE
         </a>
         <nav className="nav-links" aria-label="Story sections">
-          <a href="#problem">Problem</a><a href="#physics">Physics</a><a href="#machine">Machine</a><a href="#experiment">Experiment</a><a href="#research">Research</a>
+          <Link href="/presentation">Presentation</Link><a href="#problem">Problem</a><a href="#physics">Physics</a><a href="#machine">Machine</a><a href="#experiment">Experiment</a><a href="#research">Research</a>
         </nav>
         <fieldset className="mode-switch" aria-label="Reading mode">
           <button type="button" className={mode === 'simple' ? 'active' : ''} aria-pressed={mode === 'simple'} onClick={() => setMode('simple')}>SIMPLE</button>
@@ -82,7 +84,7 @@ export function MagsondeStory() {
           <div className="eyebrow"><span>POLARITY-CODED MAGNETOACOUSTICS</span><span className="eyebrow-rule" /><span>INVENTION STUDY / 01</span></div>
           <h1 id="hero-title">SEE INSIDE<br /><span>THE ROCK.</span></h1>
           <p className="hero-lede">What if a sorter could interrogate conductive mineral structures hidden inside a rock—before that rock ever reaches the mill?</p>
-          <div className="hero-actions"><a className="primary-cta" href="#physics">Explore the physics <ArrowDown size={15} aria-hidden="true" /></a><span className="hypothesis-label">A TESTABLE HYPOTHESIS, NOT A PRODUCT CLAIM</span></div>
+          <div className="hero-actions"><a className="primary-cta" href="#physics">Explore the physics <ArrowDown size={15} aria-hidden="true" /></a><Link className="text-cta" href="/presentation">SIMPLE PRESENTATION</Link><span className="hypothesis-label">A TESTABLE HYPOTHESIS, NOT A PRODUCT CLAIM</span></div>
         </motion.div>
         <motion.div className="hero-rock" style={{ scale: reduceMotion ? 1 : heroRockScale, opacity: reduceMotion ? 1 : heroRockOpacity }}>
           <RockStage scan={scan} revealing={revealing} />
@@ -208,7 +210,7 @@ export function MagsondeStory() {
 
       <StorySection id="research" className="vision-section">
         <div className="industrial-vision" aria-hidden="true"><div className="vision-mine"><i /><i /><i /><i /></div><div className="vision-conveyor">{Array.from({ length: 42 }, (_, index) => <i key={index} className={[3, 9, 14, 22, 31, 38].includes(index) ? 'ore' : ''} style={{ '--x': `${index * 2.44}%`, '--y': `${12 + (index % 4) * 18}px`, '--r': `${index * 19}deg` } as React.CSSProperties} />)}</div><div className="vision-module"><span>MAGSONDE</span><i /><i /></div><div className="vision-mill"><Gauge size={30} /><span>MILL</span></div></div>
-        <div className="vision-copy"><span>ACT 15 / THE INDUSTRIAL VISION</span><h2>MEASURE EARLIER.<br />REJECT EARLIER.<br />GRIND LESS.</h2><p>If the signal survives the experiment.</p><div className="vision-actions"><a className="primary-cta" href="/magsonde-invention-study.pdf" target="_blank" rel="noreferrer">READ THE RESEARCH <ArrowRight size={14} /></a><a className="text-cta" href="#experiment">EXPLORE THE EXPERIMENT</a></div></div>
+        <div className="vision-copy"><span>ACT 15 / THE INDUSTRIAL VISION</span><h2>MEASURE EARLIER.<br />REJECT EARLIER.<br />GRIND LESS.</h2><p>If the signal survives the experiment.</p><div className="vision-actions"><a className="primary-cta" href={`${basePath}/magsonde-invention-study.pdf`} target="_blank" rel="noreferrer">READ THE RESEARCH <ArrowRight size={14} /></a><Link className="text-cta" href="/presentation">VIEW SIMPLE PRESENTATION</Link><a className="text-cta" href="#experiment">EXPLORE THE EXPERIMENT</a></div></div>
         <footer className="site-footer"><div><span className="wordmark-mark" aria-hidden="true"><span /><span /></span><strong>MAGSONDE</strong></div><p>A falsifiable path toward polarity-coded magnetoacoustic ore sorting.</p><span>RESEARCH CUTOFF / 27 AUGUST 2026</span></footer>
       </StorySection>
     </main>
