@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import {
@@ -337,16 +336,16 @@ export function MagsondePresentation() {
   return (
     <main className="mp-shell">
       <header className="mp-topbar">
-        <Link href="/" className="mp-brand" aria-label="Back to the full MAGSONDE experience">
+        <a href={`${basePath}/`} className="mp-brand" aria-label="Back to the full MAGSONDE experience">
           <span className="mp-brand-mark" aria-hidden="true"><i /><i /></span>
           <span>MAGSONDE</span>
-        </Link>
+        </a>
         <nav aria-label="Presentation sections">
-          <Link href="#sensors">SENSORS</Link>
-          <Link href="#mechanism">MECHANISM</Link>
-          <Link href="#experiment">EXPERIMENT</Link>
+          <a href="#sensors">SENSORS</a>
+          <a href="#mechanism">MECHANISM</a>
+          <a href="#experiment">EXPERIMENT</a>
         </nav>
-        <Link href="/" className="mp-full-link"><ArrowLeft size={13} /> FULL STORY</Link>
+        <a href={`${basePath}/`} className="mp-full-link"><ArrowLeft size={13} /> FULL STORY</a>
         <motion.i className="mp-top-progress" style={{ scaleX: smoothProgress }} />
       </header>
 
@@ -387,7 +386,7 @@ export function MagsondePresentation() {
           </div>
           <EvidenceTag tone="neutral">RELATIVE SCENARIO / METAL LOSS AND SITE ECONOMICS NOT MODELED</EvidenceTag>
         </div>
-        <Link className="mp-continue" href="#hidden">THE MEASUREMENT PROBLEM <ArrowDown size={14} /></Link>
+        <a className="mp-continue" href="#hidden">THE MEASUREMENT PROBLEM <ArrowDown size={14} /></a>
       </Scene>
 
       <Scene
@@ -627,12 +626,12 @@ export function MagsondePresentation() {
           <h2>THE EXPERIMENT<br /><em>GETS THE LAST WORD.</em></h2>
           <div>
             <a href={`${basePath}/magsonde-invention-study.pdf`} target="_blank" rel="noreferrer"><FileText size={15} /> READ THE RESEARCH</a>
-            <Link href="#why"><RotateCcw size={14} /> RESTART THE STORY</Link>
+            <a href="#why"><RotateCcw size={14} /> RESTART THE STORY</a>
           </div>
         </div>
       </Scene>
 
-      <footer className="mp-footer"><span>MAGSONDE / PRESENTATION</span><p>A falsifiable path toward polarity-coded magnetoacoustic ore sorting.</p><Link href="/">OPEN THE FULL EXPERIENCE <ArrowRight size={13} /></Link></footer>
+      <footer className="mp-footer"><span>MAGSONDE / PRESENTATION</span><p>A falsifiable path toward polarity-coded magnetoacoustic ore sorting.</p><a href={`${basePath}/`}>OPEN THE FULL EXPERIENCE <ArrowRight size={13} /></a></footer>
     </main>
   );
 }
