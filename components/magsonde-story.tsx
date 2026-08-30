@@ -68,7 +68,7 @@ export function MagsondeStory() {
           MAGSONDE
         </a>
         <nav className="nav-links" aria-label="Story sections">
-          <a href={`${basePath}/presentation/`}>Presentation</a><a href="#problem">Problem</a><a href="#physics">Physics</a><a href="#machine">Machine</a><a href="#experiment">Experiment</a><a href="#research">Research</a>
+          <a href={`${basePath}/presentation/`}>Presentation</a><a href={`${basePath}/experiment-proposal/`}>Experiment Proposal</a><a href="#problem">Problem</a><a href="#physics">Physics</a><a href="#machine">Machine</a><a href="#experiment">Experiment</a><a href="#research">Research</a>
         </nav>
         <fieldset className="mode-switch" aria-label="Reading mode">
           <button type="button" className={mode === 'simple' ? 'active' : ''} aria-pressed={mode === 'simple'} onClick={() => setMode('simple')}>SIMPLE</button>
@@ -83,7 +83,7 @@ export function MagsondeStory() {
           <div className="eyebrow"><span>POLARITY-CODED MAGNETOACOUSTICS</span><span className="eyebrow-rule" /><span>INVENTION STUDY / 01</span></div>
           <h1 id="hero-title">SEE INSIDE<br /><span>THE ROCK.</span></h1>
           <p className="hero-lede">What if a sorter could interrogate conductive mineral structures hidden inside a rock—before that rock ever reaches the mill?</p>
-          <div className="hero-actions"><a className="primary-cta" href="#physics">Explore the physics <ArrowDown size={15} aria-hidden="true" /></a><a className="text-cta" href={`${basePath}/presentation/`}>SIMPLE PRESENTATION</a><span className="hypothesis-label">A TESTABLE HYPOTHESIS, NOT A PRODUCT CLAIM</span></div>
+          <div className="hero-actions"><a className="primary-cta" href="#physics">Explore the physics <ArrowDown size={15} aria-hidden="true" /></a><a className="text-cta" href={`${basePath}/presentation/`}>SIMPLE PRESENTATION</a><a className="text-cta" href={`${basePath}/experiment-proposal/`}>EXPERIMENT PROPOSAL</a><span className="hypothesis-label">A TESTABLE HYPOTHESIS, NOT A PRODUCT CLAIM</span></div>
         </motion.div>
         <motion.div className="hero-rock" style={{ scale: reduceMotion ? 1 : heroRockScale, opacity: reduceMotion ? 1 : heroRockOpacity }}>
           <RockStage scan={scan} revealing={revealing} />

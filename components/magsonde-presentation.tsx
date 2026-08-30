@@ -345,7 +345,7 @@ export function MagsondePresentation() {
           <a href="#mechanism">MECHANISM</a>
           <a href="#experiment">EXPERIMENT</a>
         </nav>
-        <a href={`${basePath}/`} className="mp-full-link"><ArrowLeft size={13} /> FULL STORY</a>
+        <div className="mp-page-links"><a className="mp-proposal-link" href={`${basePath}/experiment-proposal/`}>EXPERIMENT PROPOSAL</a><a href={`${basePath}/`} className="mp-full-link"><ArrowLeft size={13} /> FULL STORY</a></div>
         <motion.i className="mp-top-progress" style={{ scaleX: smoothProgress }} />
       </header>
 
@@ -629,6 +629,7 @@ export function MagsondePresentation() {
           <h2>THE EXPERIMENT<br /><em>GETS THE LAST WORD.</em></h2>
           <div>
             <a href={`${basePath}/magsonde-invention-study.pdf`} target="_blank" rel="noreferrer"><FileText size={15} /> READ THE RESEARCH</a>
+            <a href={`${basePath}/experiment-proposal/`}><ArrowRight size={14} /> EXPERIMENT PROPOSAL</a>
             <a href="#why"><RotateCcw size={14} /> RESTART THE STORY</a>
           </div>
         </div>

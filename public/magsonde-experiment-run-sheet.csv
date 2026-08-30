@@ -1,0 +1,1 @@
+specimen_id,parent_id,installation_id,date,operator,block_id,state_order,current_sign,bias_sign,control_type,frequency_hz,current_peak_a,voltage_peak_v,measured_field_t,sensor_id,fixture_id,sample_rate_hz,record_length_s,reference_id,raw_receiver_file,raw_current_file,raw_reference_file,clipped,mistriggered,excluded,exclusion_reason,signed_x,signed_y,analysis_version,notes

@@ -1,0 +1,60 @@
+{
+  "version": "1.0",
+  "date": "29 August 2026",
+  "title": "MAGSONDE: A Cost-Gated First Experiment",
+  "subtitle": "A six-week student proposal and evidence-led company roadmap",
+  "budgetTotal": 278.37,
+  "budgetCap": 300,
+  "budget": [
+    { "item": "Four piezo vibration discs", "amount": 7, "basis": "4 x $1.75; SparkFun SEN-10293. Not calibrated ultrasound receivers.", "source": 6 },
+    { "item": "Four candidate small magnets", "amount": 12, "basis": "4 x $3; K&J DC2-N52. Staff must approve selection and guarded mounting.", "source": 7 },
+    { "item": "Copper foil", "amount": 4.95, "basis": "6 mm x 5 m roll; do not use adhesive as a high-current connection.", "source": 8 },
+    { "item": "Enameled copper wire for specimens", "amount": 12.42, "basis": "Listed starting price for 24 AWG magnet wire; verify spool. Use separately rated insulated hookup leads for external connections.", "source": 9 },
+    { "item": "Receiver buffer and input protection", "amount": 30, "basis": "Planning allowance; staff-selected high-impedance circuit." },
+    { "item": "Drive, shunt and fuse components", "amount": 35, "basis": "Planning allowance; depends on an approved shared driver." },
+    { "item": "Shielded leads and connectors", "amount": 30, "basis": "Planning allowance; reuse existing supplies first." },
+    { "item": "Nonmagnetic fixture and magnet guard", "amount": 40, "basis": "Planning allowance; simple fabrication, no precision machining." },
+    { "item": "Tape, adhesive and coupling supplies", "amount": 12, "basis": "Planning allowance; facility-approved materials only." },
+    { "item": "Eye protection and miscellaneous PPE", "amount": 15, "basis": "Planning allowance; approved existing PPE may reduce cost." },
+    { "item": "Shipping and tax", "amount": 30, "basis": "Allowance, not a vendor quote." },
+    { "item": "Contingency", "amount": 50, "basis": "Stop and re-budget if the $300 ceiling cannot be met." }
+  ],
+  "borrowed": ["Oscilloscope with sufficient synchronized channels and waveform export", "Function generator with fixed reference", "Staff-approved current-limited driver and supply", "DMM and current monitoring", "Shared Hall field probe", "Soldering station, laptop and staff time"],
+  "weeks": [
+    { "week": "01", "title": "Get access before buying", "text": "Find a faculty or technical mentor, complete facility orientation, confirm instruments, approve the risk assessment, and record the public-disclosure history.", "deliverable": "Approved setup and borrowing list" },
+    { "week": "02", "title": "Build and calibrate", "text": "Make three independent copper specimens and a guarded fixture. Check current limits, piezo response, reference phase and electrical pickup using a separate calibration run.", "deliverable": "Calibration record and frozen analysis plan" },
+    { "week": "03", "title": "Measure all four states", "text": "Collect signed measurements for both 180-degree-separated drive phases and both field directions. Keep geometry fixed and de-energize before each change.", "deliverable": "Raw traces with state and current logs" },
+    { "week": "04", "title": "Try to break the result", "text": "Repeat with field removed, matched dummy load, mechanically decoupled sensor and altered lead routing. Reinstall specimens and repeat on a second day.", "deliverable": "Artifact audit and repeatability report" },
+    { "week": "05", "title": "Make the gate decision", "text": "Run the preregistered analysis without moving thresholds. Label the outcome pass-for-training, apparatus-fail or inconclusive; none is an ore-sorting result.", "deliverable": "One-page result, limitations and next ask" },
+    { "week": "06", "title": "Choose the next risk", "text": "Present to a mentor. Continue only with a supervised induction study and access plan; in parallel, finish customer interviews around one specific ore problem.", "deliverable": "Lab collaboration or a documented stop" }
+  ],
+  "milestones": [
+    { "stage": "01", "title": "A disciplined student team", "window": "First 6 weeks", "evidence": "Reproducible controlled measurements, complete raw data and honest limits.", "next": "A mentor agrees the next lab question is worth testing." },
+    { "stage": "02", "title": "A real customer problem", "window": "In parallel", "evidence": "15-25 interviews, one target mineralogy, actual loss limits and a sample partner.", "next": "A written test specification, not a generic letter of interest." },
+    { "stage": "03", "title": "Incremental value on real rocks", "window": "After lab access", "evidence": "Blinded independent rocks, assays, induction baseline and uncertainty intervals.", "next": "Enough improvement to justify a dynamic-coupling study." },
+    { "stage": "04", "title": "A paid, bounded pilot", "window": "Only after ore evidence", "evidence": "Recovery/rejection curve, energy, wear, uptime and positive customer economics.", "next": "A paid pilot with written acceptance criteria and a responsible operator." },
+    { "stage": "05", "title": "A repeatable business", "window": "After pilot success", "evidence": "A second customer, repeatable installation, service costs and an OEM route.", "next": "Raise capital against validated demand and the next technical milestone." }
+  ],
+  "sources": [
+    { "id": 1, "title": "MAGSONDE invention study, 27 August 2026, pp. 30-38 and 69-70", "url": "https://gtamerlan.github.io/magsonde-ore-sorting/magsonde-invention-study.pdf", "note": "User-supplied concept study; estimates and hypotheses, not independent validation." },
+    { "id": 2, "title": "Xu & He (2005), Magnetoacoustic Tomography with Magnetic Induction", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1815477/", "note": "Primary experimental/theoretical MAT-MI paper; biomedical context, not ore sorting." },
+    { "id": 3, "title": "Yale CEID - Membership", "url": "https://ceid.yale.edu/membership", "note": "Undergraduate eligibility and orientation; access still requires approval." },
+    { "id": 4, "title": "Yale CEID - Facilities", "url": "https://ceid.yale.edu/space", "note": "Shared prototyping facilities; no specific instrument reservation is assumed." },
+    { "id": 5, "title": "Yale CEID - Frequently Asked Questions", "url": "https://ceid.yale.edu/faq", "note": "Facility, equipment and training rules; confirm external-project components with staff." },
+    { "id": 6, "title": "SparkFun - Piezo Element SEN-10293", "url": "https://www.sparkfun.com/piezo-element.html", "note": "Listed $1.75 each; price checked 29 August 2026." },
+    { "id": 7, "title": "K&J Magnetics - DC2-N52", "url": "https://www.kjmagnetics.com/dc2-n52-neodymium-disc-magnet", "note": "Listed $3 each; gap field is not the remanence specification." },
+    { "id": 8, "title": "Adafruit - Copper Foil Tape, product 3483", "url": "https://www.adafruit.com/product/3483", "note": "Listed $4.95; conductive adhesive is not for significant current." },
+    { "id": 9, "title": "Remington Industries - 24 AWG magnet wire", "url": "https://www.remingtonindustries.com/magnet-wire/magnet-wire-24-awg-enameled-copper-9-spool-sizes/", "note": "Range starts at $12.42; confirm the variant and checkout price." },
+    { "id": 10, "title": "K&J Magnetics - Neodymium Magnet Safety", "url": "https://www.kjmagnetics.com/neodymium-magnet-safety.asp", "note": "Pinch, breakage, implant and handling hazards." },
+    { "id": 11, "title": "Tsai CITY - Student Exploration Fund", "url": "https://city.yale.edu/funding/student-exploration-fund", "note": "Up to $500 per academic year; current page says applications begin 2 October 2026 and research costs are excluded." },
+    { "id": 12, "title": "Tsai CITY - Student Milestone Fund", "url": "https://city.yale.edu/funding/student-milestone-fund", "note": "Up to $2,000 per academic year; current page says applications begin 2 October 2026 and research costs are excluded." },
+    { "id": 13, "title": "Yale Ventures - Patent Policy for Students", "url": "https://ventures.yale.edu/yale-technologies/patent-policy-students", "note": "Student ownership has specified exceptions; facts require review." },
+    { "id": 14, "title": "Yale Ventures - Frequently Asked Questions", "url": "https://ventures.yale.edu/yale-technologies/frequently-asked-questions", "note": "Public website descriptions can be disclosures; notify Yale Ventures of prior and planned disclosures." },
+    { "id": 15, "title": "NSF - Innovation Corps (I-Corps)", "url": "https://www.nsf.gov/funding/initiatives/i-corps", "note": "Customer discovery as commercialization-risk reduction; no eligibility claim for this team." },
+    { "id": 16, "title": "TOMRA Mining - Test centers for sensor-based sorting", "url": "https://www.tomra.com/en-ie/mining/media-center/feature-articles/tomra-mining-test-centers-for-sensor-based-sorting", "note": "Industry example of staged static, dynamic and full-capacity testing." },
+    { "id": 17, "title": "National Tsing Hua University - Current Balance and Lorentz Force laboratory", "url": "https://www.phys.nthu.edu.tw/~gplab/file/English/Spring%20semester/Lab%2014%20Current%20Balance%20and%20Lorentz%20force_en.pdf", "note": "Teaching-laboratory basis for direct-conductor Lorentz-force measurements." },
+    { "id": 18, "title": "Stanford Research Systems - SR124 lock-in amplifier manual", "url": "https://www.thinksrs.com/downloads/pdfs/manuals/SR124m.pdf", "note": "Phase-sensitive signed detection; no recommendation to purchase this instrument." },
+    { "id": 19, "title": "Yale Environmental Health and Safety - Electrical Safety", "url": "https://ehs.yale.edu/electrical-safety", "note": "Facility review and electrical-equipment safety guidance." },
+    { "id": 20, "title": "Xia, Li & He (2007) - Experimental investigation of MAT-MI", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2629610/", "note": "Primary phantom experiment illustrating the gap from a wired low-frequency demonstration." }
+  ]
+}
